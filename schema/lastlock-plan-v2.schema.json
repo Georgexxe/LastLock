@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lastlock-plan-v2",
+  "title": "LastLock plan, version 2",
+  "description": "One rehearsal: the series so far, both teams' players, the lanes being checked and recorded practice.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "kind": {
+      "enum": [
+        "series",
+        "quick"
+      ],
+      "description": "`series` checks the whole match. `quick` lists only what is left, and trusts the coach that earlier picks and bans are removed."
+    },
+    "ruleset": {
+      "const": "hard-fearless",
+      "description": "A champion picked by either team in an earlier game is gone for both teams. Bans last one game."
+    },
+    "champions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[\\p{L}\\p{N}-]{1,60}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 400,
+      "description": "Every champion this plan may name. It is the coach's list, not a patch list."
+    },
+    "bestOf": {
+      "enum": [
+        3,
+        5
+      ]
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "winner": {
+            "$ref": "#/$defs/team"
+          },
+          "picks": {
+            "type": "object",
+            "required": [
+              "us",
+              "them"
+            ],
+            "properties": {
+              "us": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/champion"
+                },
+                "maxItems": 5
+              },
+              "them": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/champion"
+                },
+                "maxItems": 5
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "winner",
+          "picks"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 4
+    },
+    "firstPick": {
+      "$ref": "#/$defs/team",
+      "description": "The team that opens this draft. A rehearsal needs `them`, so that we pick last."
+    },
+    "ourSide": {
+      "enum": [
+        "blue",
+        "red",
+        null
+      ],
+      "description": "Recorded only. It never changes a result."
+    },
+    "bans": {
+      "type": "object",
+      "required": [
+        "us",
+        "them"
+      ],
+      "properties": {
+        "us": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/champion"
+              },
+              {
+                "type": "null",
+                "description": "A ban the team skipped."
+              }
+            ]
+          },
+          "maxItems": 5
+        },
+        "them": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/champion"
+              },
+              {
+                "type": "null",
+                "description": "A ban the team skipped."
+              }
+            ]
+          },
+          "maxItems": 5
+        }
+      },
+      "additionalProperties": false
+    },
+    "picks": {
+      "type": "object",
+      "required": [
+        "us",
+        "them"
+      ],
+      "properties": {
+        "us": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/champion"
+          },
+          "maxItems": 3
+        },
+        "them": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/champion"
+          },
+          "maxItems": 3
+        }
+      },
+      "additionalProperties": false
+    },
+    "teams": {
+      "type": "object",
+      "required": [
+        "us",
+        "them"
+      ],
+      "properties": {
+        "us": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "players": {
+              "type": "object",
+              "properties": {
+                "top": {
+                  "$ref": "#/$defs/player"
+                },
+                "jungle": {
+                  "$ref": "#/$defs/player"
+                },
+                "mid": {
+                  "$ref": "#/$defs/player"
+                },
+                "bot": {
+                  "$ref": "#/$defs/player"
+                },
+                "support": {
+                  "$ref": "#/$defs/player"
+                }
+              },
+              "required": [
+                "top",
+                "jungle",
+                "mid",
+                "bot",
+                "support"
+              ],
+              "additionalProperties": false
+            },
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/role"
+              },
+              "description": "Champion id to the one role it is fixed to."
+            }
+          },
+          "required": [
+            "name",
+            "players"
+          ],
+          "additionalProperties": false
+        },
+        "them": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 40
+            },
+            "players": {
+              "type": "object",
+              "properties": {
+                "top": {
+                  "$ref": "#/$defs/player"
+                },
+                "jungle": {
+                  "$ref": "#/$defs/player"
+                },
+                "mid": {
+                  "$ref": "#/$defs/player"
+                },
+                "bot": {
+                  "$ref": "#/$defs/player"
+                },
+                "support": {
+                  "$ref": "#/$defs/player"
+                }
+              },
+              "required": [
+                "top",
+                "jungle",
+                "mid",
+                "bot",
+                "support"
+              ],
+              "additionalProperties": false
+            },
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/role"
+              },
+              "description": "Champion id to the one role it is fixed to."
+            }
+          },
+          "required": [
+            "name",
+            "players"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "openRoles": {
+      "type": "object",
+      "required": [
+        "us",
+        "them"
+      ],
+      "properties": {
+        "us": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/role"
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "them": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/role"
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "lanesChecked": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/role"
+      },
+      "maxItems": 5,
+      "uniqueItems": true
+    },
+    "matchups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/role"
+          },
+          "ours": {
+            "$ref": "#/$defs/champion"
+          },
+          "theirs": {
+            "$ref": "#/$defs/champion"
+          },
+          "playerId": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "prepared",
+              "unprepared",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "role",
+          "ours",
+          "theirs",
+          "playerId",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 3000,
+      "description": "A matchup that is not listed is unknown."
+    },
+    "shortlist": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/matchup"
+      },
+      "maxItems": 200
+    },
+    "drills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/role"
+          },
+          "ours": {
+            "$ref": "#/$defs/champion"
+          },
+          "theirs": {
+            "$ref": "#/$defs/champion"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "role",
+          "ours",
+          "theirs"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 200,
+      "description": "Matchups added to the scrim sheet. A drill never counts as practice."
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "fourth": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/champion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reply": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/champion"
+              },
+              "maxItems": 2,
+              "minItems": 2,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fifth": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "champion": {
+                  "$ref": "#/$defs/champion"
+                },
+                "assignment": {
+                  "type": "object",
+                  "properties": {
+                    "top": {
+                      "type": "string"
+                    },
+                    "jungle": {
+                      "type": "string"
+                    },
+                    "mid": {
+                      "type": "string"
+                    },
+                    "bot": {
+                      "type": "string"
+                    },
+                    "support": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "top",
+                    "jungle",
+                    "mid",
+                    "bot",
+                    "support"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "champion",
+                "assignment"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "coachNote": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "manual",
+            "example"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "title",
+    "kind",
+    "ruleset",
+    "champions",
+    "bestOf",
+    "games",
+    "firstPick",
+    "bans",
+    "picks",
+    "teams",
+    "lanesChecked",
+    "matchups",
+    "source"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "team": {
+      "enum": [
+        "us",
+        "them"
+      ]
+    },
+    "role": {
+      "enum": [
+        "top",
+        "jungle",
+        "mid",
+        "bot",
+        "support"
+      ]
+    },
+    "champion": {
+      "type": "string",
+      "pattern": "^[\\p{L}\\p{N}-]{1,60}$",
+      "description": "The id of an entry in `champions`."
+    },
+    "player": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[\\p{L}\\p{N}-]{1,60}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "pool": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/champion"
+          },
+          "maxItems": 80,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "pool"
+      ],
+      "additionalProperties": false
+    },
+    "matchup": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "$ref": "#/$defs/role"
+        },
+        "ours": {
+          "$ref": "#/$defs/champion"
+        },
+        "theirs": {
+          "$ref": "#/$defs/champion"
+        }
+      },
+      "required": [
+        "role",
+        "ours",
+        "theirs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
