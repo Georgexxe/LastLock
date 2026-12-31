@@ -1,0 +1,162 @@
+.scout .headline {
+  height: calc(var(--display-l) * 2 + clamp(28px, 5vh, 80px));
+}
+
+.scout-lead {
+  max-width: 46ch;
+  margin-top: var(--s3);
+  font-size: var(--size-l);
+}
+
+.shared ul {
+  display: grid;
+  gap: var(--s3);
+}
+
+.shared[data-rows='4'],
+.shared[data-rows='5'] {
+  --plate-h: clamp(54px, 8.6vh, 100px);
+}
+
+.shared > p {
+  padding: var(--s3) var(--pad) 0;
+  color: var(--board-quiet);
+}
+
+.shared .track {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 0 var(--s4);
+  align-items: center;
+}
+
+.used {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.used:first-child {
+  text-align: right;
+}
+
+.used b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.used span {
+  color: var(--board-quiet);
+}
+
+/* Either end of this plate would fit. */
+.plate-both {
+  position: relative;
+  justify-content: center;
+  width: 100%;
+  padding: 0 calc(var(--notch) + 8px);
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: polygon(
+    var(--notch) 0, 100% 0, 100% 50%, calc(100% - var(--notch)) 50%, calc(100% - var(--notch)) 100%, 0 100%, 0 50%, var(--notch) 50%
+  );
+}
+
+.plate-both .plate-name {
+  font-size: min(calc(var(--plate-h) * 0.7), var(--fit));
+}
+
+.scout-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s4);
+  align-items: center;
+  padding-top: var(--s5);
+}
+
+.scout-foot p {
+  color: var(--board-quiet);
+}
+
+.scouted {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--paper-line);
+}
+
+.scouted legend {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--s2);
+  font-family: var(--display);
+  font-size: var(--display-s);
+}
+
+.scouted .choice {
+  clear: both;
+}
+
+.scouted > ul {
+  margin: var(--s3) 0 var(--s1);
+}
+
+.scouted > ul > li {
+  position: relative;
+}
+
+.scouted .tick {
+  min-height: 40px;
+  padding-right: 96px;
+  align-items: center;
+}
+
+.scouted .tick input {
+  transform: none;
+}
+
+.scouted small {
+  color: var(--ink-2);
+  font-size: var(--size-s);
+}
+
+.scouted summary {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-height: 40px;
+  color: var(--ink-2);
+  line-height: 40px;
+  list-style: none;
+  text-decoration: underline;
+  text-decoration-color: var(--paper-line);
+  text-underline-offset: 4px;
+}
+
+.scouted summary::-webkit-details-marker {
+  display: none;
+}
+
+.scouted details ul {
+  padding: 0 0 var(--s2) 28px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .shared .track {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 0 var(--s2);
+    min-height: 84px;
+  }
+
+  .used {
+    font-size: var(--size-s);
+  }
+
+  /* A long name takes two lines here, at a size that can be read. */
+  .plate-both .plate-name {
+    --fit: calc(86cqw / (var(--longest, 6) * 0.42));
+    font-size: min(30px, var(--fit));
+    line-height: 1;
+    text-align: center;
+    white-space: normal;
+  }
+}

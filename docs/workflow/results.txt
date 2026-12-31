@@ -1,0 +1,25 @@
+Browser replay before the change
+LOCKED K’Sante | FIRST DRILL Renekton into Aurora
+
+Vitest before the change
+ × tests/unit/drillOrder.test.ts > Scrim planning > puts the locked pick first without losing the alternatives 64ms
+ × tests/unit/drillOrder.test.ts > Scrim planning > keeps ties stable across roles and opponents 13ms
+ ✓ tests/unit/drillOrder.test.ts > Scrim planning > keeps the existing order when the pick is open or missing 2ms
+      Tests  2 failed | 1 passed (3)
+
+Vitest after the WebStorm edit
+ ✓ tests/unit/drillOrder.test.ts > Scrim planning > puts the locked pick first without losing the alternatives 6ms
+ ✓ tests/unit/drillOrder.test.ts > Scrim planning > keeps ties stable across roles and opponents 1ms
+ ✓ tests/unit/drillOrder.test.ts > Scrim planning > keeps the existing order when the pick is open or missing 1ms
+      Tests  216 passed (216)
+
+Browser replay after the change
+LOCKED K’Sante | FIRST DRILL K’Sante into Aurora
+
+Release verification excerpts
+✓ tests/unit/run.test.ts > what caught us, checked by the slow second solver > agrees on every outcome and every repair for 30 dealt practice sheets 68351ms
+Tests  216 passed (216)
+ok 10 tests/browser/release.spec.ts:48:1 › drills follow the locked champion and keep the original five confirmed pairs (8.6s)
+ok 1 tests/browser/quality.spec.ts:210:1 › touch targets are at least 40 pixels tall on a phone (18.9s)
+ok 2 tests/browser/release.spec.ts:25:1 › large files go through the worker and an empty filter can recover (6.5s)
+ok 3 tests/browser/release.spec.ts:64:1 › the phone keeps practice controls visible and puts reset under More (10.2s)

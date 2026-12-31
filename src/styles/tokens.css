@@ -1,0 +1,60 @@
+:root {
+  /* Two materials: the board, and paper objects lying on it. */
+  --board: #005c63;
+  --lane: #00474d;
+  --board-line: rgb(245 243 237 / 0.24);
+  --board-quiet: #bcd3d2;
+  --paper: #f5f3ed;
+  --paper-2: #e8e4d9;
+  --paper-line: #cdc8ba;
+  --field: #ffffff;
+  --placeholder: #5f6d6a;
+  --ink: #152023;
+  --ink-2: #4c5a5d;
+  --petrol: #005c63;
+  --veil: rgb(0 40 44 / 0.72);
+  /* Rust means something breaks. It has no other use. */
+  --rust: #a83b23;
+
+  --display: 'League Gothic Variable', 'League Gothic Stand-in', 'League Gothic', 'Oswald', 'Arial Narrow', sans-serif;
+  --text: 'Libre Franklin Variable', 'Libre Franklin', 'Franklin Gothic Book', 'Segoe UI', sans-serif;
+
+  --size-s: 0.8125rem;
+  --size-m: 0.9375rem;
+  --size-l: 1.0625rem;
+  --display-s: 1.625rem;
+  --display-m: 2.25rem;
+  --display-l: clamp(2.375rem, 1.1rem + 2.65vw, 4.75rem);
+  --display-xl: clamp(3.5rem, 1.4rem + 7.2vw, 10.5rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --pad: clamp(18px, 3vw, 56px);
+  --bar: 52px;
+  --control: 44px;
+
+  --t-press: 140ms;
+  --t-reveal: 200ms;
+  --t-swap: 300ms;
+  --t-place: 340ms;
+  --t-sheet: 420ms;
+  --ease-place: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-swap: cubic-bezier(0.55, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-press: 0ms;
+    --t-reveal: 0ms;
+    --t-swap: 0ms;
+    --t-place: 0ms;
+    --t-sheet: 0ms;
+  }
+}

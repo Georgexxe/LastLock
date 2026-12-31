@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 2,
+  "title": "Game 5 practice example",
+  "kind": "series",
+  "ruleset": "hard-fearless",
+  "champions": [
+    {
+      "id": "aatrox",
+      "label": "Aatrox"
+    },
+    {
+      "id": "ahri",
+      "label": "Ahri"
+    },
+    {
+      "id": "akali",
+      "label": "Akali"
+    },
+    {
+      "id": "akshan",
+      "label": "Akshan"
+    },
+    {
+      "id": "alistar",
+      "label": "Alistar"
+    },
+    {
+      "id": "ambessa",
+      "label": "Ambessa"
+    },
+    {
+      "id": "amumu",
+      "label": "Amumu"
+    },
+    {
+      "id": "anivia",
+      "label": "Anivia"
+    },
+    {
+      "id": "annie",
+      "label": "Annie"
+    },
+    {
+      "id": "aphelios",
+      "label": "Aphelios"
+    },
+    {
+      "id": "ashe",
+      "label": "Ashe"
+    },
+    {
+      "id": "aurelionsol",
+      "label": "Aurelion Sol"
+    },
+    {
+      "id": "aurora",
+      "label": "Aurora"
+    },
+    {
+      "id": "azir",
+      "label": "Azir"
+    },
+    {
+      "id": "bard",
+      "label": "Bard"
+    },
+    {
+      "id": "belveth",
+      "label": "Bel’Veth"
+    },
+    {
+      "id": "blitzcrank",
+      "label": "Blitzcrank"
+    },
+    {
+      "id": "brand",
+      "label": "Brand"
+    },
+    {
+      "id": "braum",
+      "label": "Braum"
+    },
+    {
+      "id": "briar",
+      "label": "Briar"
+    },
+    {
+      "id": "caitlyn",
+      "label": "Caitlyn"
+    },
+    {
+      "id": "camille",
+      "label": "Camille"
+    },
+    {
+      "id": "cassiopeia",
+      "label": "Cassiopeia"
+    },
+    {
+      "id": "chogath",
+      "label": "Cho’Gath"
+    },
+    {
+      "id": "corki",
+      "label": "Corki"
+    },
+    {
+      "id": "darius",
+      "label": "Darius"
+    },
+    {
+      "id": "diana",
+      "label": "Diana"
+    },
+    {
+      "id": "drmundo",
+      "label": "Dr. Mundo"
+    },
+    {
+      "id": "draven",
+      "label": "Draven"
+    },
+    {
+      "id": "ekko",
+      "label": "Ekko"
+    },
+    {
+      "id": "elise",
+      "label": "Elise"
+    },
+    {
+      "id": "evelynn",
+      "label": "Evelynn"
+    },
+    {
+      "id": "ezreal",
+      "label": "Ezreal"
+    },
+    {
+      "id": "fiddlesticks",
+      "label": "Fiddlesticks"
+    },
+    {
+      "id": "fiora",
+      "label": "Fiora"
+    },
+    {
+      "id": "fizz",
+      "label": "Fizz"
+    },
+    {
+      "id": "galio",
+      "label": "Galio"
+    },
+    {
+      "id": "gangplank",
+      "label": "Gangplank"
+    },
+    {
+      "id": "garen",
+      "label": "Garen"
+    },
+    {
+      "id": "gnar",
+      "label": "Gnar"
+    },
+    {
+      "id": "gragas",
+      "label": "Gragas"
+    },
+    {
+      "id": "graves",
+      "label": "Graves"
+    },
+    {
+      "id": "gwen",
+      "label": "Gwen"
+    },
+    {
+      "id": "hecarim",
+      "label": "Hecarim"
+    },
+    {
+      "id": "heimerdinger",
+      "label": "Heimerdinger"
+    },
+    {
+      "id": "hwei",
+      "label": "Hwei"
+    },
+    {
+      "id": "illaoi",
+      "label": "Illaoi"
+    },
+    {
+      "id": "irelia",
+      "label": "Irelia"
+    },
+    {
+      "id": "ivern",
+      "label": "Ivern"
+    },
+    {
+      "id": "janna",
+      "label": "Janna"
+    },
+    {
+      "id": "jarvaniv",
+      "label": "Jarvan IV"
+    },
+    {
+      "id": "jax",
+      "label": "Jax"
+    },
+    {
+      "id": "jayce",
+      "label": "Jayce"
+    },
+    {
+      "id": "jhin",
+      "label": "Jhin"
+    },
+    {
+      "id": "jinx",
+      "label": "Jinx"
+    },
+    {
+      "id": "ksante",
+      "label": "K’Sante"
+    },
+    {
+      "id": "kaisa",
+      "label": "Kai’Sa"
+    },
+    {
+      "id": "kalista",
+      "label": "Kalista"
+    },
+    {
+      "id": "karma",
+      "label": "Karma"
+    },
+    {
+      "id": "karthus",
+      "label": "Karthus"
+    },
+    {
+      "id": "kassadin",
+      "label": "Kassadin"
+    },
+    {
+      "id": "katarina",
+      "label": "Katarina"
+    },
+    {
+      "id": "kayle",
+      "label": "Kayle"
+    },
+    {
+      "id": "kayn",
+      "label": "Kayn"
+    },
+    {
+      "id": "kennen",
+      "label": "Kennen"
+    },
+    {
+      "id": "khazix",
+      "label": "Kha’Zix"
+    },
+    {
+      "id": "kindred",
+      "label": "Kindred"
+    },
+    {
+      "id": "kled",
+      "label": "Kled"
+    },
+    {
+      "id": "kogmaw",
+      "label": "Kog’Maw"
+    },
+    {
+      "id": "leblanc",
+      "label": "LeBlanc"
+    },
+    {
+      "id": "leesin",
+      "label": "Lee Sin"
+    },
+    {
+      "id": "leona",
+      "label": "Leona"
+    },
+    {
+      "id": "lillia",
+      "label": "Lillia"
+    },
+    {
+      "id": "lissandra",
+      "label": "Lissandra"
+    },
+    {
+      "id": "lucian",
+      "label": "Lucian"
+    },
+    {
+      "id": "lulu",
+      "label": "Lulu"
+    },
+    {
+      "id": "lux",
+      "label": "Lux"
+    },
+    {
+      "id": "malphite",
+      "label": "Malphite"
+    },
+    {
+      "id": "malzahar",
+      "label": "Malzahar"
+    },
+    {
+      "id": "maokai",
+      "label": "Maokai"
+    },
+    {
+      "id": "masteryi",
+      "label": "Master Yi"
+    },
+    {
+      "id": "mel",
+      "label": "Mel"
+    },
+    {
+      "id": "milio",
+      "label": "Milio"
+    },
+    {
+      "id": "missfortune",
+      "label": "Miss Fortune"
+    },
+    {
+      "id": "mordekaiser",
+      "label": "Mordekaiser"
+    },
+    {
+      "id": "morgana",
+      "label": "Morgana"
+    },
+    {
+      "id": "naafiri",
+      "label": "Naafiri"
+    },
+    {
+      "id": "nami",
+      "label": "Nami"
+    },
+    {
+      "id": "nasus",
+      "label": "Nasus"
+    },
+    {
+      "id": "nautilus",
+      "label": "Nautilus"
+    },
+    {
+      "id": "neeko",
+      "label": "Neeko"
+    },
+    {
+      "id": "nidalee",
+      "label": "Nidalee"
+    },
+    {
+      "id": "nilah",
+      "label": "Nilah"
+    },
+    {
+      "id": "nocturne",
+      "label": "Nocturne"
+    },
+    {
+      "id": "nunuandwillump",
+      "label": "Nunu & Willump"
+    },
+    {
+      "id": "olaf",
+      "label": "Olaf"
+    },
+    {
+      "id": "orianna",
+      "label": "Orianna"
+    },
+    {
+      "id": "ornn",
+      "label": "Ornn"
+    },
+    {
+      "id": "pantheon",
+      "label": "Pantheon"
+    },
+    {
+      "id": "poppy",
+      "label": "Poppy"
+    },
+    {
+      "id": "pyke",
+      "label": "Pyke"
+    },
+    {
+      "id": "qiyana",
+      "label": "Qiyana"
+    },
+    {
+      "id": "quinn",
+      "label": "Quinn"
+    },
+    {
+      "id": "rakan",
+      "label": "Rakan"
+    },
+    {
+      "id": "rammus",
+      "label": "Rammus"
+    },
+    {
+      "id": "reksai",
+      "label": "Rek’Sai"
+    },
+    {
+      "id": "rell",
+      "label": "Rell"
+    },
+    {
+      "id": "renataglasc",
+      "label": "Renata Glasc"
+    },
+    {
+      "id": "renekton",
+      "label": "Renekton"
+    },
+    {
+      "id": "rengar",
+      "label": "Rengar"
+    },
+    {
+      "id": "riven",
+      "label": "Riven"
+    },
+    {
+      "id": "rumble",
+      "label": "Rumble"
+    },
+    {
+      "id": "ryze",
+      "label": "Ryze"
+    },
+    {
+      "id": "samira",
+      "label": "Samira"
+    },
+    {
+      "id": "sejuani",
+      "label": "Sejuani"
+    },
+    {
+      "id": "senna",
+      "label": "Senna"
+    },
+    {
+      "id": "seraphine",
+      "label": "Seraphine"
+    },
+    {
+      "id": "sett",
+      "label": "Sett"
+    },
+    {
+      "id": "shaco",
+      "label": "Shaco"
+    },
+    {
+      "id": "shen",
+      "label": "Shen"
+    },
+    {
+      "id": "shyvana",
+      "label": "Shyvana"
+    },
+    {
+      "id": "singed",
+      "label": "Singed"
+    },
+    {
+      "id": "sion",
+      "label": "Sion"
+    },
+    {
+      "id": "sivir",
+      "label": "Sivir"
+    },
+    {
+      "id": "skarner",
+      "label": "Skarner"
+    },
+    {
+      "id": "smolder",
+      "label": "Smolder"
+    },
+    {
+      "id": "sona",
+      "label": "Sona"
+    },
+    {
+      "id": "soraka",
+      "label": "Soraka"
+    },
+    {
+      "id": "swain",
+      "label": "Swain"
+    },
+    {
+      "id": "sylas",
+      "label": "Sylas"
+    },
+    {
+      "id": "syndra",
+      "label": "Syndra"
+    },
+    {
+      "id": "tahmkench",
+      "label": "Tahm Kench"
+    },
+    {
+      "id": "taliyah",
+      "label": "Taliyah"
+    },
+    {
+      "id": "talon",
+      "label": "Talon"
+    },
+    {
+      "id": "taric",
+      "label": "Taric"
+    },
+    {
+      "id": "teemo",
+      "label": "Teemo"
+    },
+    {
+      "id": "thresh",
+      "label": "Thresh"
+    },
+    {
+      "id": "tristana",
+      "label": "Tristana"
+    },
+    {
+      "id": "trundle",
+      "label": "Trundle"
+    },
+    {
+      "id": "tryndamere",
+      "label": "Tryndamere"
+    },
+    {
+      "id": "twistedfate",
+      "label": "Twisted Fate"
+    },
+    {
+      "id": "twitch",
+      "label": "Twitch"
+    },
+    {
+      "id": "udyr",
+      "label": "Udyr"
+    },
+    {
+      "id": "urgot",
+      "label": "Urgot"
+    },
+    {
+      "id": "varus",
+      "label": "Varus"
+    },
+    {
+      "id": "vayne",
+      "label": "Vayne"
+    },
+    {
+      "id": "veigar",
+      "label": "Veigar"
+    },
+    {
+      "id": "velkoz",
+      "label": "Vel’Koz"
+    },
+    {
+      "id": "vex",
+      "label": "Vex"
+    },
+    {
+      "id": "vi",
+      "label": "Vi"
+    },
+    {
+      "id": "viego",
+      "label": "Viego"
+    },
+    {
+      "id": "viktor",
+      "label": "Viktor"
+    },
+    {
+      "id": "vladimir",
+      "label": "Vladimir"
+    },
+    {
+      "id": "volibear",
+      "label": "Volibear"
+    },
+    {
+      "id": "warwick",
+      "label": "Warwick"
+    },
+    {
+      "id": "wukong",
+      "label": "Wukong"
+    },
+    {
+      "id": "xayah",
+      "label": "Xayah"
+    },
+    {
+      "id": "xerath",
+      "label": "Xerath"
+    },
+    {
+      "id": "xinzhao",
+      "label": "Xin Zhao"
+    },
+    {
+      "id": "yasuo",
+      "label": "Yasuo"
+    },
+    {
+      "id": "yone",
+      "label": "Yone"
+    },
+    {
+      "id": "yorick",
+      "label": "Yorick"
+    },
+    {
+      "id": "yunara",
+      "label": "Yunara"
+    },
+    {
+      "id": "yuumi",
+      "label": "Yuumi"
+    },
+    {
+      "id": "zaahen",
+      "label": "Zaahen"
+    },
+    {
+      "id": "zac",
+      "label": "Zac"
+    },
+    {
+      "id": "zed",
+      "label": "Zed"
+    },
+    {
+      "id": "zeri",
+      "label": "Zeri"
+    },
+    {
+      "id": "ziggs",
+      "label": "Ziggs"
+    },
+    {
+      "id": "zilean",
+      "label": "Zilean"
+    },
+    {
+      "id": "zoe",
+      "label": "Zoe"
+    },
+    {
+      "id": "zyra",
+      "label": "Zyra"
+    }
+  ],
+  "bestOf": 5,
+  "games": [
+    {
+      "winner": "us",
+      "picks": {
+        "us": [
+          "aatrox",
+          "vi",
+          "ahri",
+          "jinx",
+          "thresh"
+        ],
+        "them": [
+          "camille",
+          "sejuani",
+          "azir",
+          "kaisa",
+          "nautilus"
+        ]
+      }
+    },
+    {
+      "winner": "them",
+      "picks": {
+        "us": [
+          "jax",
+          "xinzhao",
+          "syndra",
+          "ezreal",
+          "karma"
+        ],
+        "them": [
+          "gnar",
+          "maokai",
+          "viktor",
+          "xayah",
+          "rakan"
+        ]
+      }
+    },
+    {
+      "winner": "them",
+      "picks": {
+        "us": [
+          "rumble",
+          "nocturne",
+          "hwei",
+          "varus",
+          "braum"
+        ],
+        "them": [
+          "sion",
+          "wukong",
+          "leblanc",
+          "ashe",
+          "renataglasc"
+        ]
+      }
+    },
+    {
+      "winner": "us",
+      "picks": {
+        "us": [
+          "ambessa",
+          "jarvaniv",
+          "galio",
+          "corki",
+          "alistar"
+        ],
+        "them": [
+          "kennen",
+          "viego",
+          "yone",
+          "sivir",
+          "milio"
+        ]
+      }
+    }
+  ],
+  "firstPick": "them",
+  "ourSide": "red",
+  "bans": {
+    "us": [
+      "yunara",
+      "rell",
+      "akali",
+      "reksai",
+      "gwen"
+    ],
+    "them": [
+      "mel",
+      "poppy",
+      "bard",
+      "cassiopeia",
+      "zyra"
+    ]
+  },
+  "picks": {
+    "us": [
+      "skarner",
+      "missfortune",
+      "leona"
+    ],
+    "them": [
+      "leesin",
+      "zeri",
+      "lulu"
+    ]
+  },
+  "teams": {
+    "us": {
+      "name": "Saltmarsh",
+      "pins": {},
+      "players": {
+        "top": {
+          "id": "saltmarsh-top",
+          "name": "Marlow",
+          "pool": [
+            "renekton",
+            "ornn",
+            "ksante"
+          ]
+        },
+        "jungle": {
+          "id": "saltmarsh-jungle",
+          "name": "Tansy",
+          "pool": [
+            "skarner"
+          ]
+        },
+        "mid": {
+          "id": "saltmarsh-mid",
+          "name": "Idris",
+          "pool": [
+            "orianna",
+            "gragas"
+          ]
+        },
+        "bot": {
+          "id": "saltmarsh-bot",
+          "name": "Quill",
+          "pool": [
+            "missfortune"
+          ]
+        },
+        "support": {
+          "id": "saltmarsh-support",
+          "name": "Bram",
+          "pool": [
+            "leona"
+          ]
+        }
+      }
+    },
+    "them": {
+      "name": "Quarry Hill",
+      "pins": {},
+      "players": {
+        "top": {
+          "id": "quarry-hill-top",
+          "name": "Cato",
+          "pool": [
+            "gragas",
+            "aurora",
+            "renekton"
+          ]
+        },
+        "jungle": {
+          "id": "quarry-hill-jungle",
+          "name": "Wren",
+          "pool": [
+            "leesin"
+          ]
+        },
+        "mid": {
+          "id": "quarry-hill-mid",
+          "name": "Soren",
+          "pool": [
+            "gragas",
+            "aurora",
+            "taliyah"
+          ]
+        },
+        "bot": {
+          "id": "quarry-hill-bot",
+          "name": "Hale",
+          "pool": [
+            "zeri"
+          ]
+        },
+        "support": {
+          "id": "quarry-hill-support",
+          "name": "Juno",
+          "pool": [
+            "lulu"
+          ]
+        }
+      }
+    }
+  },
+  "openRoles": {
+    "us": [
+      "top",
+      "mid"
+    ],
+    "them": [
+      "top",
+      "mid"
+    ]
+  },
+  "lanesChecked": [
+    "top"
+  ],
+  "matchups": [
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "renekton",
+      "theirs": "gragas",
+      "status": "prepared",
+      "note": "Marlow has played this in scrims and is happy to lock it."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "renekton",
+      "theirs": "aurora",
+      "status": "unprepared",
+      "note": "Not played yet. Marlow asked for time on it."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ornn",
+      "theirs": "gragas",
+      "status": "unprepared",
+      "note": "Tried once and left it there."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ornn",
+      "theirs": "aurora",
+      "status": "prepared",
+      "note": "Played last week. Marlow is comfortable."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ornn",
+      "theirs": "renekton",
+      "status": "prepared",
+      "note": "Marlow has played this all season."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ksante",
+      "theirs": "gragas",
+      "status": "prepared",
+      "note": "Played in the last two scrim blocks."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ksante",
+      "theirs": "aurora",
+      "status": "unprepared",
+      "note": "Not played yet."
+    },
+    {
+      "role": "top",
+      "playerId": "saltmarsh-top",
+      "ours": "ksante",
+      "theirs": "renekton",
+      "status": "prepared",
+      "note": "Marlow has played this all season."
+    }
+  ],
+  "shortlist": [],
+  "drills": [],
+  "line": {
+    "fourth": "orianna",
+    "reply": [
+      "gragas",
+      "aurora"
+    ],
+    "fifth": null
+  },
+  "coachNote": "",
+  "source": {
+    "kind": "example",
+    "label": "Practice example with made-up teams"
+  }
+}

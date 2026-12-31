@@ -1,0 +1,612 @@
+/* The plan is built on the board, so most of its look comes from board.css and notes.css. */
+.title-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0 2px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  font-weight: 600;
+  font-size: var(--size-l);
+}
+
+.title-input::placeholder {
+  color: var(--board-quiet);
+}
+
+.title-input:hover,
+.title-input:focus {
+  border-bottom-color: var(--paper);
+}
+
+.build .order {
+  margin-top: var(--s2);
+}
+
+.build .order button[aria-pressed='true'] b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.build .headline {
+  height: calc(var(--display-l) * 2 + clamp(16px, 3vh, 48px));
+}
+
+.build-lanes {
+  --side: 84px;
+  display: grid;
+  gap: var(--s3);
+}
+
+.build-lanes:is([data-lanes='4'], [data-lanes='5']) {
+  --plate-h: clamp(50px, calc(7.4vh + (100vh - 720px) * 0.05), 124px);
+  gap: var(--s2);
+}
+
+.build-lane {
+  position: relative;
+}
+
+.build-lane .lane-name {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--pad);
+  transform: translateY(-50%);
+}
+
+.build-lane .track {
+  padding-left: calc(var(--pad) + var(--side));
+}
+
+.place {
+  position: relative;
+  grid-column: 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--plate-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.place-them {
+  z-index: 2;
+  grid-column: 3;
+  transition: transform var(--t-swap) var(--ease-swap);
+}
+
+.place .plate {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  transition: background-color var(--t-press) linear;
+}
+
+.place small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--size-s);
+  line-height: 1.1;
+}
+
+.place-us small {
+  color: var(--ink-2);
+}
+
+.place-them small {
+  color: var(--board-quiet);
+}
+
+.place .plate-name {
+  --fit: calc(86cqw / (var(--len, 9) * 0.37));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.42em;
+  font-size: min(calc(var(--plate-h) * 0.6), var(--fit));
+  line-height: 1.12;
+}
+
+/* With two or three lanes the plates are tall enough for a list to run over two lines. */
+.build-lanes:is([data-lanes='2'], [data-lanes='3']) .plate-name[data-many] {
+  --fit: calc(80cqw / (var(--longest, 9) * 0.42));
+  font-size: min(calc(var(--plate-h) * 0.33), var(--fit));
+  white-space: nowrap;
+}
+
+.place .plate-name i {
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.place-us:hover .plate:not(.plate-open) {
+  background: var(--paper-2);
+}
+
+.place-them:hover .plate:not(.plate-open) {
+  background: #22343a;
+}
+
+.place .plate-open {
+  background: rgb(245 243 237 / 0.07);
+}
+
+.place .plate-open::after {
+  opacity: 0.32;
+}
+
+.place-us .plate-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  clip-path: polygon(
+    evenodd,
+    0 0, 100% 0, 100% 50%, calc(100% - var(--notch)) 50%, calc(100% - var(--notch)) 100%, 0 100%, 0 0,
+    1.5px 1.5px, 1.5px calc(100% - 1.5px), calc(100% - var(--notch) - 1.5px) calc(100% - 1.5px), calc(100% - var(--notch) - 1.5px) calc(50% - 1.5px), calc(100% - 1.5px) calc(50% - 1.5px), calc(100% - 1.5px) 1.5px, 1.5px 1.5px
+  );
+}
+
+.place .plate-open small {
+  color: var(--board-quiet);
+}
+
+.plate-ask {
+  font-weight: 600;
+}
+
+.place:hover .plate-ask {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The place that is open on the paper has a bar under it, like the open tab. */
+.place[aria-pressed='true']::after,
+.build-lane .between[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  left: 0;
+  height: 4px;
+  background: var(--paper);
+}
+
+.place-shut {
+  display: grid;
+  align-items: center;
+  color: var(--board-quiet);
+}
+
+.place-shut span {
+  padding-left: var(--s4);
+}
+
+.build-lane .between {
+  position: relative;
+  right: auto;
+  left: auto;
+  z-index: 1;
+  grid-column: 2;
+  min-width: 0;
+  margin-inline: calc(var(--notch) * -1);
+  padding: 0 calc(var(--notch) + 2px);
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font-size: var(--size-m);
+  line-height: 1.25;
+}
+
+.build-lane .between span {
+  opacity: 1;
+}
+
+.build-lane[data-state='unchecked'] .between {
+  color: var(--board-quiet);
+}
+
+.build-lane .between:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.build-lane[data-state='unprepared'] .between {
+  align-self: stretch;
+  background: var(--rust);
+  box-shadow: none;
+  clip-path: none;
+  font-size: var(--size-m);
+}
+
+.build-lane[data-state='prepared'] .place-them {
+  transform: translateX(calc(-1 * (var(--gap) + var(--notch))));
+}
+
+.build-lane[data-state='prepared'] .track::after {
+  content: 'Practised';
+  position: absolute;
+  inset-block: 0;
+  right: var(--pad);
+  display: grid;
+  width: calc(var(--gap) + var(--notch));
+  place-items: center;
+  font-weight: 600;
+}
+
+.build-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  align-items: center;
+  padding: var(--s3) var(--pad) 0 calc(var(--pad) + var(--side));
+}
+
+.build-foot p {
+  color: var(--board-quiet);
+}
+
+.editor-sheet .stack {
+  gap: var(--s4);
+}
+
+.editor-sheet .fields.two {
+  grid-template-columns: 1fr;
+}
+
+.onward-step {
+  margin-top: var(--s6);
+}
+
+.pen .field-label {
+  margin-bottom: var(--s2);
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  align-items: flex-start;
+}
+
+.open-team {
+  display: grid;
+  gap: var(--s3);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--paper-line);
+}
+
+.player-name {
+  display: block;
+  max-width: 280px;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s5) var(--s6);
+}
+
+.fields.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fields.two > * {
+  min-width: 0;
+}
+
+.team-column {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+
+.game {
+  display: grid;
+  gap: var(--s4);
+}
+
+.game + .game {
+  padding-top: var(--s5);
+  border-top: 1px solid var(--paper-line);
+}
+
+.game-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s2) var(--s5);
+}
+
+.game-head .choice-field {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+}
+
+.game-head legend {
+  float: left;
+  margin: 0 var(--s3) 0 0;
+  line-height: 40px;
+}
+
+.tally {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+.skip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s4);
+  align-items: center;
+}
+
+.paste-note {
+  margin-top: var(--s2);
+  padding: var(--s2) var(--s3);
+  background: var(--paper-2);
+}
+
+/* Matchup grid */
+.grid-block {
+  display: grid;
+  gap: var(--s3);
+}
+
+.grid-scroll {
+  overflow-x: auto;
+}
+
+.grid,
+.changes {
+  border-collapse: collapse;
+}
+
+.grid th,
+.grid td {
+  padding: 0;
+  border: 1px solid var(--paper-line);
+  text-align: left;
+}
+
+.grid thead td {
+  border: 0;
+}
+
+.grid button {
+  width: 100%;
+  min-height: 46px;
+  padding: 4px 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.grid th button {
+  font-weight: 600;
+}
+
+.grid button:hover {
+  background: var(--paper-2);
+}
+
+.grid button:focus-visible {
+  outline-offset: -3px;
+}
+
+.grid td[data-here] {
+  background: var(--paper-2);
+  box-shadow: inset 0 -4px var(--ink);
+}
+
+.grid td.grid-none {
+  padding: 4px 14px;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.editor-sheet .grid {
+  width: 100%;
+}
+
+.editor-sheet .grid :is(button, td.grid-none) {
+  padding-inline: 10px;
+}
+
+.editor-sheet .grid .status {
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+  font-size: var(--size-s);
+}
+
+.editor-sheet .grid td.grid-none {
+  min-width: 84px;
+  white-space: normal;
+}
+
+.editor-sheet .grid td button {
+  min-height: 54px;
+}
+
+/* Files */
+.open-file {
+  display: grid;
+  gap: var(--s4);
+}
+
+.drop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s5);
+  border: 1.5px dashed var(--ink-2);
+  transition: background-color var(--t-press) linear;
+}
+
+.drop[data-over] {
+  border-color: var(--petrol);
+  background: var(--paper-2);
+}
+
+.drop label {
+  font-size: var(--size-l);
+  font-weight: 600;
+}
+
+.drop input[type='file'] {
+  max-width: 100%;
+}
+
+.drop input::file-selector-button {
+  min-height: 44px;
+  margin-right: var(--s3);
+  padding: 0 18px;
+  border: 0;
+  background: var(--petrol);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drop p {
+  color: var(--ink-2);
+}
+
+.review {
+  display: grid;
+  gap: var(--s3);
+}
+
+.review h3 {
+  margin: 0;
+}
+
+.review-name {
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.problems li {
+  display: grid;
+  grid-template-columns: minmax(110px, 200px) 1fr;
+  gap: var(--s4);
+  padding: var(--s2) 0;
+  border-top: 1px solid var(--paper-line);
+}
+
+.problems b {
+  overflow-wrap: anywhere;
+}
+
+.changes {
+  width: 100%;
+}
+
+.changes th,
+.changes td {
+  padding: var(--s2) var(--s4) var(--s2) 0;
+  border-top: 1px solid var(--paper-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.changes thead th {
+  border: 0;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.review-actions {
+  margin-top: var(--s2);
+}
+
+/* The bar above already says which plan this is, so a short screen gives the room to the lanes. */
+@media (min-width: 961px) and (max-height: 860px) {
+  .build .context {
+    display: none;
+  }
+}
+
+/* Five narrow plates: a list runs over two lines, and its player is named in the paper instead. */
+@media (max-width: 1300px) {
+  .build-lanes:is([data-lanes='4'], [data-lanes='5']) .plate-name[data-many] {
+    --fit: calc(80cqw / (var(--longest, 9) * 0.42));
+    font-size: min(calc(var(--plate-h) * 0.42), var(--fit));
+    line-height: 1.05;
+  }
+
+  .build-lanes:is([data-lanes='4'], [data-lanes='5']) .plate:has([data-many]) small {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .build-lanes,
+  .build-lanes:is([data-lanes='4'], [data-lanes='5']) {
+    --side: 0px;
+    --plate-h: 60px;
+    --gap: 84px;
+    gap: var(--s3);
+  }
+
+  .build-lane .lane-name {
+    position: static;
+    display: block;
+    padding: 0 var(--pad) 2px;
+    transform: none;
+  }
+
+  .build-lane .between {
+    font-size: var(--size-s);
+  }
+
+  .place .plate-us {
+    padding-left: 10px;
+  }
+
+  .place .plate-name[data-many],
+  .build-lanes[data-lanes] .plate-name[data-many] {
+    --fit: calc(80cqw / (var(--longest, 9) * 0.42));
+    font-size: min(21px, var(--fit));
+    line-height: 1.05;
+  }
+
+  .place .plate:has([data-many]) small {
+    display: none;
+  }
+
+  .build .order {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s2) 0;
+  }
+
+  .build .order li:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .fields.two {
+    grid-template-columns: 1fr;
+  }
+
+  .problems li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,121 @@
+title,series_id,game_id,game_number,team_id,team_name,side,player_id,player_name,character_id,character_name,participation_status,session
+lol,made-up-1,made-up-1-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,gragas,Gragas,played,1
+lol,made-up-1,made-up-1-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,leesin,Lee Sin,played,1
+lol,made-up-1,made-up-1-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,taliyah,Taliyah,played,1
+lol,made-up-1,made-up-1-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,zeri,Zeri,played,1
+lol,made-up-1,made-up-1-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,lulu,Lulu,played,1
+lol,made-up-1,made-up-1-1,1,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,aatrox,Aatrox,played,1
+lol,made-up-1,made-up-1-1,1,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,akshan,Akshan,played,1
+lol,made-up-1,made-up-1-1,1,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,amumu,Amumu,played,1
+lol,made-up-1,made-up-1-1,1,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,aphelios,Aphelios,played,1
+lol,made-up-1,made-up-1-1,1,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,bard,Bard,played,1
+lol,made-up-1,made-up-1-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,renekton,Renekton,played,1
+lol,made-up-1,made-up-1-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,sejuani,Sejuani,played,1
+lol,made-up-1,made-up-1-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,aurora,Aurora,played,1
+lol,made-up-1,made-up-1-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,jinx,Jinx,played,1
+lol,made-up-1,made-up-1-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,nautilus,Nautilus,played,1
+lol,made-up-1,made-up-1-2,2,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,brand,Brand,played,1
+lol,made-up-1,made-up-1-2,2,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,caitlyn,Caitlyn,played,1
+lol,made-up-1,made-up-1-2,2,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,chogath,Cho’Gath,played,1
+lol,made-up-1,made-up-1-2,2,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,diana,Diana,played,1
+lol,made-up-1,made-up-1-2,2,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,ekko,Ekko,played,1
+lol,made-up-1,made-up-1-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,gnar,Gnar,played,1
+lol,made-up-1,made-up-1-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,viego,Viego,played,1
+lol,made-up-1,made-up-1-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,azir,Azir,played,1
+lol,made-up-1,made-up-1-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,kaisa,Kai’Sa,played,1
+lol,made-up-1,made-up-1-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,rakan,Rakan,played,1
+lol,made-up-1,made-up-1-3,3,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,ezreal,Ezreal,played,1
+lol,made-up-1,made-up-1-3,3,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,fizz,Fizz,played,1
+lol,made-up-1,made-up-1-3,3,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,garen,Garen,played,1
+lol,made-up-1,made-up-1-3,3,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,hecarim,Hecarim,played,1
+lol,made-up-1,made-up-1-3,3,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,illaoi,Illaoi,played,1
+lol,made-up-2,made-up-2-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,aurora,Aurora,played,1
+lol,made-up-2,made-up-2-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,leesin,Lee Sin,played,1
+lol,made-up-2,made-up-2-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,gragas,Gragas,played,1
+lol,made-up-2,made-up-2-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,zeri,Zeri,played,1
+lol,made-up-2,made-up-2-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,lulu,Lulu,played,1
+lol,made-up-2,made-up-2-1,1,made-up-ironbark,Ironbark,red,made-up-ironbark-1,Rook,akali,Akali,played,1
+lol,made-up-2,made-up-2-1,1,made-up-ironbark,Ironbark,red,made-up-ironbark-2,Sable,ambessa,Ambessa,played,1
+lol,made-up-2,made-up-2-1,1,made-up-ironbark,Ironbark,red,made-up-ironbark-3,Teal,annie,Annie,played,1
+lol,made-up-2,made-up-2-1,1,made-up-ironbark,Ironbark,red,made-up-ironbark-4,Moss,azir,Azir,played,1
+lol,made-up-2,made-up-2-1,1,made-up-ironbark,Ironbark,red,made-up-ironbark-5,Dune,blitzcrank,Blitzcrank,played,1
+lol,made-up-2,made-up-2-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,renekton,Renekton,played,1
+lol,made-up-2,made-up-2-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,vi,Vi,played,1
+lol,made-up-2,made-up-2-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,taliyah,Taliyah,played,1
+lol,made-up-2,made-up-2-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,ashe,Ashe,played,1
+lol,made-up-2,made-up-2-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,braum,Braum,played,1
+lol,made-up-2,made-up-2-2,2,made-up-ironbark,Ironbark,red,made-up-ironbark-1,Rook,caitlyn,Caitlyn,played,1
+lol,made-up-2,made-up-2-2,2,made-up-ironbark,Ironbark,red,made-up-ironbark-2,Sable,chogath,Cho’Gath,played,1
+lol,made-up-2,made-up-2-2,2,made-up-ironbark,Ironbark,red,made-up-ironbark-3,Teal,diana,Diana,played,1
+lol,made-up-2,made-up-2-2,2,made-up-ironbark,Ironbark,red,made-up-ironbark-4,Moss,ekko,Ekko,played,1
+lol,made-up-2,made-up-2-2,2,made-up-ironbark,Ironbark,red,made-up-ironbark-5,Dune,ezreal,Ezreal,played,1
+lol,made-up-2,made-up-2-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,rumble,Rumble,played,1
+lol,made-up-2,made-up-2-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,xinzhao,Xin Zhao,played,1
+lol,made-up-2,made-up-2-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,ahri,Ahri,played,1
+lol,made-up-2,made-up-2-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,varus,Varus,played,1
+lol,made-up-2,made-up-2-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,thresh,Thresh,played,1
+lol,made-up-2,made-up-2-3,3,made-up-ironbark,Ironbark,red,made-up-ironbark-1,Rook,fizz,Fizz,played,1
+lol,made-up-2,made-up-2-3,3,made-up-ironbark,Ironbark,red,made-up-ironbark-2,Sable,garen,Garen,played,1
+lol,made-up-2,made-up-2-3,3,made-up-ironbark,Ironbark,red,made-up-ironbark-3,Teal,gwen,Gwen,played,1
+lol,made-up-2,made-up-2-3,3,made-up-ironbark,Ironbark,red,made-up-ironbark-4,Moss,hwei,Hwei,played,1
+lol,made-up-2,made-up-2-3,3,made-up-ironbark,Ironbark,red,made-up-ironbark-5,Dune,ivern,Ivern,played,1
+lol,made-up-2,made-up-2-4,4,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,sion,Sion,played,1
+lol,made-up-2,made-up-2-4,4,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,maokai,Maokai,played,1
+lol,made-up-2,made-up-2-4,4,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,syndra,Syndra,played,1
+lol,made-up-2,made-up-2-4,4,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,xayah,Xayah,played,1
+lol,made-up-2,made-up-2-4,4,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,milio,Milio,played,1
+lol,made-up-2,made-up-2-4,4,made-up-ironbark,Ironbark,red,made-up-ironbark-1,Rook,jax,Jax,played,1
+lol,made-up-2,made-up-2-4,4,made-up-ironbark,Ironbark,red,made-up-ironbark-2,Sable,jinx,Jinx,played,1
+lol,made-up-2,made-up-2-4,4,made-up-ironbark,Ironbark,red,made-up-ironbark-3,Teal,kalista,Kalista,played,1
+lol,made-up-2,made-up-2-4,4,made-up-ironbark,Ironbark,red,made-up-ironbark-4,Moss,kassadin,Kassadin,played,1
+lol,made-up-2,made-up-2-4,4,made-up-ironbark,Ironbark,red,made-up-ironbark-5,Dune,kayn,Kayn,played,1
+lol,made-up-3,made-up-3-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,gragas,Gragas,played,1
+lol,made-up-3,made-up-3-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,viego,Viego,played,1
+lol,made-up-3,made-up-3-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,aurora,Aurora,played,1
+lol,made-up-3,made-up-3-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,zeri,Zeri,played,1
+lol,made-up-3,made-up-3-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,nautilus,Nautilus,played,1
+lol,made-up-3,made-up-3-1,1,made-up-lowtide,Low Tide,red,made-up-lowtide-1,Finch,akali,Akali,played,1
+lol,made-up-3,made-up-3-1,1,made-up-lowtide,Low Tide,red,made-up-lowtide-2,Reed,ambessa,Ambessa,played,1
+lol,made-up-3,made-up-3-1,1,made-up-lowtide,Low Tide,red,made-up-lowtide-3,Isla,annie,Annie,played,1
+lol,made-up-3,made-up-3-1,1,made-up-lowtide,Low Tide,red,made-up-lowtide-4,Brack,aurelionsol,Aurelion Sol,played,1
+lol,made-up-3,made-up-3-1,1,made-up-lowtide,Low Tide,red,made-up-lowtide-5,Shoal,belveth,Bel’Veth,played,1
+lol,made-up-3,made-up-3-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,renekton,Renekton,played,1
+lol,made-up-3,made-up-3-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,leesin,Lee Sin,played,1
+lol,made-up-3,made-up-3-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,taliyah,Taliyah,played,1
+lol,made-up-3,made-up-3-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,jinx,Jinx,played,1
+lol,made-up-3,made-up-3-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,lulu,Lulu,played,1
+lol,made-up-3,made-up-3-2,2,made-up-lowtide,Low Tide,red,made-up-lowtide-1,Finch,braum,Braum,played,1
+lol,made-up-3,made-up-3-2,2,made-up-lowtide,Low Tide,red,made-up-lowtide-2,Reed,camille,Camille,played,1
+lol,made-up-3,made-up-3-2,2,made-up-lowtide,Low Tide,red,made-up-lowtide-3,Isla,corki,Corki,played,1
+lol,made-up-3,made-up-3-2,2,made-up-lowtide,Low Tide,red,made-up-lowtide-4,Brack,drmundo,Dr. Mundo,played,1
+lol,made-up-3,made-up-3-2,2,made-up-lowtide,Low Tide,red,made-up-lowtide-5,Shoal,elise,Elise,played,1
+lol,made-up-4,made-up-4-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,aurora,Aurora,played,1
+lol,made-up-4,made-up-4-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,sejuani,Sejuani,played,1
+lol,made-up-4,made-up-4-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,taliyah,Taliyah,played,1
+lol,made-up-4,made-up-4-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,kaisa,Kai’Sa,played,1
+lol,made-up-4,made-up-4-1,1,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,rakan,Rakan,played,1
+lol,made-up-4,made-up-4-1,1,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,aatrox,Aatrox,played,1
+lol,made-up-4,made-up-4-1,1,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,akshan,Akshan,played,1
+lol,made-up-4,made-up-4-1,1,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,amumu,Amumu,played,1
+lol,made-up-4,made-up-4-1,1,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,aphelios,Aphelios,played,1
+lol,made-up-4,made-up-4-1,1,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,belveth,Bel’Veth,played,1
+lol,made-up-4,made-up-4-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,gnar,Gnar,played,1
+lol,made-up-4,made-up-4-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,leesin,Lee Sin,played,1
+lol,made-up-4,made-up-4-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,gragas,Gragas,played,1
+lol,made-up-4,made-up-4-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,ashe,Ashe,played,1
+lol,made-up-4,made-up-4-2,2,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,lulu,Lulu,played,1
+lol,made-up-4,made-up-4-2,2,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,braum,Braum,played,1
+lol,made-up-4,made-up-4-2,2,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,camille,Camille,played,1
+lol,made-up-4,made-up-4-2,2,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,corki,Corki,played,1
+lol,made-up-4,made-up-4-2,2,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,drmundo,Dr. Mundo,played,1
+lol,made-up-4,made-up-4-2,2,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,elise,Elise,played,1
+lol,made-up-4,made-up-4-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-1,Cato,renekton,Renekton,played,1
+lol,made-up-4,made-up-4-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-2,Wren,vi,Vi,played,1
+lol,made-up-4,made-up-4-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-3,Soren,azir,Azir,played,1
+lol,made-up-4,made-up-4-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-4,Hale,zeri,Zeri,played,1
+lol,made-up-4,made-up-4-3,3,made-up-quarryhill,Quarry Hill,blue,made-up-quarryhill-5,Juno,thresh,Thresh,played,1
+lol,made-up-4,made-up-4-3,3,made-up-fernside,Fernside,red,made-up-fernside-1,Perrin,fiddlesticks,Fiddlesticks,played,1
+lol,made-up-4,made-up-4-3,3,made-up-fernside,Fernside,red,made-up-fernside-2,Ash,galio,Galio,played,1
+lol,made-up-4,made-up-4-3,3,made-up-fernside,Fernside,red,made-up-fernside-3,Linnet,graves,Graves,played,1
+lol,made-up-4,made-up-4-3,3,made-up-fernside,Fernside,red,made-up-fernside-4,Corin,heimerdinger,Heimerdinger,played,1
+lol,made-up-4,made-up-4-3,3,made-up-fernside,Fernside,red,made-up-fernside-5,Vale,irelia,Irelia,played,1

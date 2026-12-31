@@ -1,0 +1,218 @@
+.sheet-screen {
+  padding: var(--s5) var(--pad) var(--s7);
+}
+
+.sheet-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  max-width: 860px;
+  margin: 0 auto var(--s4);
+}
+
+.sheet {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sheet-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--s5);
+  padding-bottom: var(--s3);
+  border-bottom: 3px solid var(--ink);
+  font-weight: 600;
+}
+
+.sheet h1 {
+  margin: var(--s5) 0 var(--s3);
+  font-size: clamp(2.25rem, 1.6rem + 2.2vw, 3.25rem);
+}
+
+.sheet h2 {
+  margin-bottom: var(--s2);
+  font-size: var(--display-s);
+}
+
+.sheet section {
+  margin-top: var(--s5);
+}
+
+.sheet-lead {
+  max-width: 68ch;
+  font-size: var(--size-l);
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: 9px var(--s4) 9px 0;
+  border-top: 1px solid var(--paper-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sheet-table thead th {
+  border-top: 0;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.sheet-table tbody th {
+  font-family: var(--display);
+  font-size: var(--display-s);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.sheet-table small {
+  margin-left: 6px;
+  color: var(--ink-2);
+  font-family: var(--text);
+  font-size: var(--size-m);
+}
+
+.sheet-drills li {
+  padding: var(--s3) 0;
+  border-top: 1px solid var(--paper-line);
+}
+
+.sheet-drills b {
+  font-family: var(--display);
+  font-size: var(--display-m);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.write-in {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-end;
+  margin-top: var(--s3);
+  color: var(--ink-2);
+}
+
+.write-in::after {
+  content: '';
+  flex: 1;
+  height: 28px;
+  border-bottom: 1px solid var(--ink-2);
+}
+
+.sheet-columns {
+  display: grid;
+  gap: 0 var(--s7);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.sheet-scope {
+  margin-top: var(--s6);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--paper-line);
+  color: var(--ink-2);
+  font-size: var(--size-s);
+}
+
+.print-only {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .sheet .status {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+    font-size: var(--size-s);
+  }
+
+  .sheet-table small {
+    display: block;
+    margin: 0;
+  }
+
+  .sheet-table th,
+  .sheet-table td {
+    padding-right: var(--s3);
+  }
+}
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  .app[data-private] > * { display:none !important; }
+  .app[data-private]::before {
+    content:"LastLock keeps temporary match history off printed sheets.";
+    display:block;
+    color:#000;
+  }
+
+  html,
+  body {
+    background: var(--field);
+    color: #000;
+  }
+
+  .bar,
+  .sheet-tools,
+  .legal,
+  .screen-only,
+  .sheet textarea {
+    display: none;
+  }
+
+  .app {
+    display: block;
+    min-height: 0;
+  }
+
+  .sheet-screen,
+  .sheet {
+    max-width: none;
+    padding: 0;
+    background: none;
+  }
+
+  .sheet h1 {
+    font-size: 27pt;
+  }
+
+  .sheet {
+    font-size: 10.5pt;
+  }
+
+  .print-only {
+    display: block;
+    white-space: pre-wrap;
+  }
+
+  .sheet-note[data-empty] {
+    display: none;
+  }
+
+  .sheet section,
+  .sheet-drills li,
+  .sheet-table tr {
+    break-inside: avoid;
+  }
+
+  .sheet-pairs {
+    break-before: page;
+    break-inside: auto !important;
+  }
+
+  .joint path {
+    print-color-adjust: exact;
+  }
+}

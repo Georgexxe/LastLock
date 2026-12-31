@@ -1,0 +1,665 @@
+.rehearse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(440px, 37vw, 620px);
+  /* Plates arrive from beyond the edge. */
+  overflow-x: clip;
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--s4) var(--pad) var(--s2);
+}
+
+.board > * {
+  flex: none;
+}
+
+/* Order of the last four picks */
+.order {
+  display: flex;
+  gap: 0;
+}
+
+.order li {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.order li + li {
+  padding-left: var(--s4);
+  border-left: 1px solid var(--board-line);
+}
+
+.order p {
+  padding-right: var(--s4);
+}
+
+.order button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s4) 0 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.order small {
+  display: block;
+  color: var(--board-quiet);
+  font-size: var(--size-s);
+  line-height: 1.3;
+}
+
+.order b {
+  display: block;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: var(--display-s);
+  font-weight: 400;
+  line-height: 1.1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.order button:hover b {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.order [data-blocked] b {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* The sentence. Two lines are always reserved, so the lanes never move when it changes. */
+.headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s4) var(--s5);
+  flex: none;
+  height: calc(var(--display-l) * 2 + clamp(28px, 4.4vh, 72px));
+  padding: 0 0 clamp(10px, 1.6vh, 28px);
+}
+
+.headline h1 {
+  font-size: var(--display-l);
+  line-height: 1;
+}
+
+.headline h1 span {
+  display: block;
+  max-width: 25ch;
+  text-wrap: balance;
+}
+
+.headline-side {
+  display: grid;
+  flex: 0 1 250px;
+  gap: var(--s2);
+  justify-items: start;
+}
+
+/* Lanes */
+.field-area {
+  margin-inline: calc(var(--pad) * -1);
+}
+
+/* Shared by the board and the start screen, so a plate is the same object in both. */
+.lane-scale {
+  --plate-h: clamp(76px, calc(12.4vh + (100vh - 720px) * 0.1), 196px);
+  --gap: clamp(104px, 10vw, 176px);
+  --notch: calc(var(--plate-h) * 0.26);
+}
+
+.field {
+  --seam: 0;
+  position: relative;
+  display: grid;
+  gap: var(--s4);
+}
+
+.field[data-lanes='3'] {
+  --plate-h: clamp(56px, 9vh, 104px);
+  gap: var(--s3);
+}
+
+.field:is([data-lanes='4'], [data-lanes='5']) {
+  --plate-h: clamp(44px, 6.4vh, 76px);
+  gap: var(--s2);
+}
+
+.lane-head,
+.track,
+.swap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr);
+  padding-inline: var(--pad);
+}
+
+.lane-head {
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.lane-name {
+  font-family: var(--display);
+  font-size: var(--display-s);
+  line-height: 1.1;
+}
+
+.lane-head .lane-us {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  max-width: 72%;
+  padding-right: var(--notch);
+}
+
+.lane-head .lane-name {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.lane-head .lane-them {
+  grid-column: 3;
+  padding-left: var(--notch);
+}
+
+.lane-us,
+.lane-them {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--board-quiet);
+}
+
+.track {
+  position: relative;
+  background: var(--lane);
+}
+
+.slot {
+  height: var(--plate-h);
+}
+
+.slot-us {
+  grid-column: 1;
+}
+
+.slot-them {
+  grid-column: 3;
+}
+
+/* Where a plate will go, drawn as the same stepped outline. */
+.slot::before {
+  content: '';
+  display: block;
+  height: 100%;
+  opacity: 0.32;
+  background: var(--paper);
+  clip-path: var(--outline);
+}
+
+.slot-us {
+  --outline: polygon(
+    evenodd,
+    0 0, 100% 0, 100% 50%, calc(100% - var(--notch)) 50%, calc(100% - var(--notch)) 100%, 0 100%, 0 0,
+    2px 2px, 2px calc(100% - 2px), calc(100% - var(--notch) - 2px) calc(100% - 2px), calc(100% - var(--notch) - 2px) calc(50% - 2px), calc(100% - 2px) calc(50% - 2px), calc(100% - 2px) 2px, 2px 2px
+  );
+}
+
+.slot-them {
+  --outline: polygon(
+    evenodd,
+    var(--notch) 0, 100% 0, 100% 100%, 0 100%, 0 50%, var(--notch) 50%, var(--notch) 0,
+    calc(var(--notch) + 2px) 2px, calc(var(--notch) + 2px) calc(50% + 2px), 2px calc(50% + 2px), 2px calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 2px, calc(var(--notch) + 2px) 2px
+  );
+}
+
+/* The open space in the joint. */
+.between,
+.after {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  text-align: center;
+}
+
+.between {
+  right: calc(50% - var(--gap) / 2 - var(--notch));
+  left: calc(50% - var(--gap) / 2 - var(--notch));
+}
+
+.between span,
+.after span {
+  opacity: 0;
+}
+
+/*
+ * When the joint closes, their plate moves over and leaves its old place empty. This is the end of that plate: it fills
+ * the lane to the edge and says why the two are locked.
+ */
+.after {
+  right: var(--pad);
+  width: calc(var(--gap) + var(--notch));
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1.5px rgb(245 243 237 / 0.38), inset 3px 0 var(--ink);
+  clip-path: inset(0 100% 0 0);
+}
+
+.is-still .lane[data-state='prepared'] .after {
+  clip-path: inset(0);
+  transition: clip-path var(--t-reveal) var(--ease-place);
+}
+
+.lane[data-state='prepared'] .slot-them::before {
+  opacity: 0;
+}
+
+.lane[data-trial] .after {
+  background: none;
+  box-shadow: none;
+  border: 1.5px dashed var(--paper);
+  border-left: 0;
+}
+
+/* Words leave at once and return only when the plates have come to rest. A lane that isn't checked never changes. */
+.is-still .between span,
+.is-still .after span {
+  opacity: 1;
+  transition: opacity var(--t-reveal) linear;
+}
+
+.lane[data-state='unchecked'] .between span {
+  opacity: 1;
+}
+
+.lane[data-state='unprepared'] .between {
+  background: var(--rust);
+  box-shadow: inset 0 2px var(--paper), inset 0 -2px var(--paper);
+  clip-path: inset(0 0 0 100%);
+  font-size: var(--size-l);
+}
+
+.is-still .lane[data-state='unprepared'] .between {
+  clip-path: inset(0);
+  transition: clip-path var(--t-reveal) var(--ease-place);
+}
+
+.lane[data-state='unchecked'] .between,
+.lane[data-state='open'] .between {
+  color: var(--board-quiet);
+  font-weight: 500;
+}
+
+.lane[data-state='unknown'] .between span {
+  padding: 4px 10px;
+  border: 1.5px dashed var(--paper);
+}
+
+/* Plates */
+.plate {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  width: calc((100% - var(--pad) * 2 - var(--gap)) / 2);
+  height: var(--plate-h);
+  container-type: inline-size;
+}
+
+.plate-us {
+  z-index: 1;
+  padding: 0 calc(var(--notch) + 10px) 0 clamp(12px, 1.4vw, 24px);
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, calc(100% - var(--notch)) 50%, calc(100% - var(--notch)) 100%, 0 100%);
+  color: var(--ink);
+}
+
+.plate-them {
+  padding: 0 clamp(12px, 1.4vw, 24px) 0 calc(var(--notch) + clamp(10px, 1.2vw, 20px));
+  background: var(--ink);
+  clip-path: polygon(var(--notch) 0, 100% 0, 100% 100%, 0 100%, 0 50%, var(--notch) 50%);
+  color: var(--paper);
+}
+
+/* A fine edge keeps two dark plates apart while they pass, and keeps them visible on the lane. */
+.plate-them::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0.38;
+  clip-path: polygon(
+    evenodd,
+    var(--notch) 0, 100% 0, 100% 100%, 0 100%, 0 50%, var(--notch) 50%, var(--notch) 0,
+    calc(var(--notch) + 1.5px) 1.5px, calc(var(--notch) + 1.5px) calc(50% + 1.5px), 1.5px calc(50% + 1.5px), 1.5px calc(100% - 1.5px), calc(100% - 1.5px) calc(100% - 1.5px), calc(100% - 1.5px) 1.5px, calc(var(--notch) + 1.5px) 1.5px
+  );
+}
+
+.plate-name {
+  --fit: calc(74cqw / (var(--len, 9) * 0.37));
+  font-family: var(--display);
+  font-size: min(calc(var(--plate-h) * 0.84), var(--fit));
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-0.01em);
+}
+
+.plate-open {
+  background: none;
+  color: var(--paper);
+}
+
+.notch {
+  position: absolute;
+  width: var(--notch);
+  visibility: hidden;
+}
+
+.ghosts .plate {
+  z-index: 0;
+}
+
+/* Below the lanes: their champions while the lanes are secret, and the next step once they aren't. */
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr);
+  align-items: start;
+  min-height: var(--plate-h);
+  margin-top: var(--s2);
+  padding-inline: var(--pad);
+}
+
+.bench-slot {
+  grid-column: 1;
+  height: var(--plate-h);
+}
+
+.bench-slot + .bench-slot {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.bench-words {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  color: var(--board-quiet);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.field:not(.is-still) .bench .swap-row {
+  visibility: hidden;
+}
+
+.bench .swap-row {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.swap-row > .onward {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.swap-row {
+  align-items: center;
+  min-height: 60px;
+  padding-top: var(--s3);
+}
+
+.swap-row > * {
+  grid-column: 3;
+  justify-self: start;
+  margin-left: 0;
+}
+
+.swap-row > .swap-count {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--board-quiet);
+}
+
+.swap-row p {
+  color: var(--board-quiet);
+}
+
+.swap {
+  display: inline-flex;
+  white-space: nowrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.swap .glyph {
+  transition: transform var(--t-swap) var(--ease-swap);
+}
+
+.swap:active .glyph {
+  transform: rotate(180deg);
+}
+
+/* Settled lanes and history */
+.context {
+  margin-top: auto;
+  padding-top: var(--s3);
+  color: var(--board-quiet);
+  font-size: var(--size-m);
+}
+
+.context dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--s5);
+}
+
+.context dl div {
+  display: flex;
+  gap: 6px;
+}
+
+.context dd {
+  color: var(--paper);
+}
+
+.context dd span {
+  color: var(--board-quiet);
+}
+
+.history summary {
+  display: inline-block;
+  padding: 8px 0;
+  list-style: none;
+}
+
+.history summary::-webkit-details-marker {
+  display: none;
+}
+
+.history u {
+  color: var(--paper);
+  text-underline-offset: 4px;
+}
+
+.history-body {
+  display: grid;
+  gap: var(--s1);
+  max-width: 78ch;
+  padding: var(--s2) 0 var(--s3);
+}
+
+.history-body b {
+  margin-right: 6px;
+  color: var(--paper);
+}
+
+/* Stands in for the draft order while a matchup is being tried, at the same height. */
+.trial-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  height: 48px;
+  padding: 0 0 0 var(--s4);
+  outline: 1.5px dashed var(--paper);
+  outline-offset: -1px;
+  line-height: 1.35;
+}
+
+.trial-bar .button {
+  flex: none;
+  min-height: 48px;
+}
+
+/* On a laptop the board stays put and only the paper scrolls. */
+@media (min-width: 961px) and (min-height: 600px) {
+  .app:is([data-screen='rehearse'], [data-screen='run'], [data-screen='edit'], [data-screen='scout']) {
+    height: 100dvh;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .rehearse {
+    min-height: 0;
+  }
+
+  .board,
+  .notes {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  /* Without this, Chromium sometimes drew the top of the paper a second time further down after a row changed. */
+  .notes {
+    contain: paint;
+  }
+
+  .notes .tabs {
+    position: sticky;
+    z-index: 5;
+    top: 0;
+    background: var(--paper);
+  }
+}
+
+@media (max-width: 960px) {
+  .rehearse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .board {
+    padding-bottom: var(--s5);
+  }
+
+  .headline {
+    height: calc(var(--display-l) * 2 + 40px);
+  }
+
+  .context {
+    margin-top: var(--s2);
+  }
+}
+
+@media (max-width: 720px) {
+  .lane-scale {
+    --plate-h: 64px;
+    --gap: 88px;
+    --notch: 14px;
+  }
+
+  .plate-us {
+    padding-left: 10px;
+  }
+
+  .plate-them {
+    padding-right: 6px;
+  }
+
+  .lane-head .lane-us {
+    display: none;
+  }
+
+  .between,
+  .lane[data-state='unprepared'] .between {
+    font-size: var(--size-s);
+  }
+
+  .after {
+    font-size: var(--size-s);
+  }
+
+  .swap-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s4);
+    justify-content: space-between;
+  }
+
+  .bench .swap-row {
+    padding-top: var(--s1);
+  }
+
+  .bench-words {
+    font-size: var(--size-s);
+  }
+
+  .trial-bar {
+    height: auto;
+    padding: var(--s2) var(--s3) var(--s3);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .headline {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    height: auto;
+    min-height: calc(var(--display-l) * 2 + 40px);
+    padding-top: var(--s4);
+  }
+
+  .headline-side {
+    flex: none;
+  }
+
+  .order li + li {
+    padding-left: var(--s3);
+  }
+
+  .order button {
+    padding-right: var(--s2);
+  }
+
+  .order b {
+    font-size: 1.375rem;
+  }
+}
+
+/* The run-through needs the room for their two waiting plates, so the settled lanes step aside on smaller screens. */
+@media (max-width: 960px), (max-height: 800px) {
+  .run .context dl {
+    display: none;
+  }
+}
+
+@media (max-width: 960px), (max-height: 760px) {
+  .run .context {
+    display: none;
+  }
+}
